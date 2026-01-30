@@ -1,0 +1,24 @@
+// ────────────── Output Configuration ──────────────
+// You can run `niri msg outputs` to get the correct name for your displays.
+// You will have to remove "/-" and edit it before it takes effect.
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs
+
+output "eDP-1" {
+    mode "2880x1800@60.001"  // Laptop display native resolution
+    scale 1.75               // HiDPI scaling for laptop
+    position x=0 y=0         // Position at origin
+}
+
+// Uncomment and configure when external display is connected
+// Run `niri msg outputs` to get the correct connector name
+output "DP-1" {
+    mode "2560x1440@359.979"  // External display resolution
+    scale 1                   // No scaling for external monitor
+    position x=2880 y=0       // Position to the right of laptop
+}
+
+output "HDMI-A-1" {
+    mode "1920x1080@60.001"   // Common HDMI resolution
+    scale 1                   // No scaling
+    position x=2880 y=0       // Position to the right of laptop
+}

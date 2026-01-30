@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# Toggle script for wiggly-stt recording
+# If recording is running, stop it; otherwise start it
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+STATE_FILE="$SCRIPT_DIR/.wiggly-stt.state"
+
+# Check if recording is active by checking for the state file
+if [ -f "$STATE_FILE" ]; then
+    # Recording is active, stop it
+    wiggly-stt stop-record -p
+    rm -f "$STATE_FILE"
+    echo "Stopped wiggly-stt recording"
+else
+    # Not recording, start it
+    wiggly-stt start-record
+    touch "$STATE_FILE"
+    echo "Started wiggly-stt recording"
+fi
