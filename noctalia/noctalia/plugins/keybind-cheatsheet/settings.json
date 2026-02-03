@@ -1,0 +1,480 @@
+{
+  "cheatsheetData": [
+    {
+      "title": "Applications",
+      "binds": [
+        {
+          "keys": "Super + Shift + K",
+          "desc": "Keybind Cheatsheet"
+        },
+        {
+          "keys": "Super + Return",
+          "desc": "Open Terminal: Alacritty"
+        },
+        {
+          "keys": "Super + SPACE",
+          "desc": "Open App Launcher: noctalia launcher"
+        },
+        {
+          "keys": "Super + B",
+          "desc": "Open Browser: firefox"
+        },
+        {
+          "keys": "Super + E",
+          "desc": "File Manager: Nautilus"
+        }
+      ]
+    },
+    {
+      "title": "Window Management",
+      "binds": [
+        {
+          "keys": "Super + Q",
+          "desc": "Close Window"
+        },
+        {
+          "keys": "Super + T",
+          "desc": "Toggle Floating"
+        },
+        {
+          "keys": "Super + F",
+          "desc": "Fullscreen"
+        },
+        {
+          "keys": "Super + W",
+          "desc": "Toggle Tabbed Display"
+        }
+      ]
+    },
+    {
+      "title": "Screenshots",
+      "binds": [
+        {
+          "keys": "CTRL+Shift + 1",
+          "desc": "Screenshot (Selection)"
+        },
+        {
+          "keys": "CTRL+Shift + 2",
+          "desc": "Screenshot (Screen)"
+        },
+        {
+          "keys": "CTRL+Shift + 3",
+          "desc": "Screenshot (Window)"
+        }
+      ]
+    },
+    {
+      "title": "System",
+      "binds": [
+        {
+          "keys": "Super + ESCAPE",
+          "desc": "Toggle Keyboard Shortcuts Inhibit"
+        },
+        {
+          "keys": "CTRL+ALT+Delete",
+          "desc": "Quit Niri"
+        },
+        {
+          "keys": "Super + Shift + P",
+          "desc": "Power Off Monitors"
+        },
+        {
+          "keys": "Super + O",
+          "desc": "Toggle Overview"
+        }
+      ]
+    },
+    {
+      "title": "Other",
+      "binds": [
+        {
+          "keys": "Super + Shift + ESCAPE",
+          "desc": "Show Hotkey Overlay"
+        }
+      ]
+    },
+    {
+      "title": "System & Session",
+      "binds": [
+        {
+          "keys": "Super + ALT+L",
+          "desc": "Lock Screen: noctalia lock"
+        },
+        {
+          "keys": "Super + Shift + Q",
+          "desc": "Session Menu: noctalia sessionMenu"
+        },
+        {
+          "keys": "Super + Shift + 0",
+          "desc": "Settings: noctalia settings"
+        }
+      ]
+    },
+    {
+      "title": "Media Controls",
+      "binds": [
+        {
+          "keys": "Bright Up",
+          "desc": "Brightness Up"
+        },
+        {
+          "keys": "Bright Down",
+          "desc": "Brightness Down"
+        },
+        {
+          "keys": "Vol Up",
+          "desc": "Volume Up"
+        },
+        {
+          "keys": "Vol Down",
+          "desc": "Volume Down"
+        },
+        {
+          "keys": "Mute",
+          "desc": "Mute Output"
+        },
+        {
+          "keys": "Mic Mute",
+          "desc": "Mute Input"
+        }
+      ]
+    },
+    {
+      "title": "Utility",
+      "binds": [
+        {
+          "keys": "Super + V",
+          "desc": "Clipboard History"
+        },
+        {
+          "keys": "ALT+SPACE",
+          "desc": "Voice Input (Wiggly)"
+        }
+      ]
+    },
+    {
+      "title": "Focus - Column",
+      "binds": [
+        {
+          "keys": "Super + Left",
+          "desc": "Focus Column Left"
+        },
+        {
+          "keys": "Super + H",
+          "desc": "Focus Column Left (H)"
+        },
+        {
+          "keys": "Super + Right",
+          "desc": "Focus Column Right"
+        },
+        {
+          "keys": "Super + L",
+          "desc": "Focus Column Right (L)"
+        },
+        {
+          "keys": "Super + Home",
+          "desc": "Focus First Column"
+        },
+        {
+          "keys": "Super + End",
+          "desc": "Focus Last Column"
+        }
+      ]
+    },
+    {
+      "title": "Focus - Window",
+      "binds": [
+        {
+          "keys": "Super + K",
+          "desc": "Focus Window Up"
+        },
+        {
+          "keys": "Super + J",
+          "desc": "Focus Window Down"
+        }
+      ]
+    },
+    {
+      "title": "Focus - Workspace",
+      "binds": [
+        {
+          "keys": "Super + Up",
+          "desc": "Focus Workspace Up"
+        },
+        {
+          "keys": "Super + Down",
+          "desc": "Focus Workspace Down"
+        },
+        {
+          "keys": "Super + TAB",
+          "desc": "Focus Previous Workspace"
+        }
+      ]
+    },
+    {
+      "title": "Focus - Monitor",
+      "binds": [
+        {
+          "keys": "Super + Shift + Left",
+          "desc": "Focus Monitor Left"
+        },
+        {
+          "keys": "Super + Shift + Right",
+          "desc": "Focus Monitor Right"
+        },
+        {
+          "keys": "Super + Shift + UP",
+          "desc": "Focus Monitor Up"
+        },
+        {
+          "keys": "Super + Shift + Down",
+          "desc": "Focus Monitor Down"
+        }
+      ]
+    },
+    {
+      "title": "Move - Column",
+      "binds": [
+        {
+          "keys": "Super + CTRL+Left",
+          "desc": "Move Column Left"
+        },
+        {
+          "keys": "Super + CTRL+H",
+          "desc": "Move Column Left (H)"
+        },
+        {
+          "keys": "Super + CTRL+Right",
+          "desc": "Move Column Right"
+        },
+        {
+          "keys": "Super + CTRL+L",
+          "desc": "Move Column Right (L)"
+        },
+        {
+          "keys": "Super + CTRL+Home",
+          "desc": "Move Column to First"
+        },
+        {
+          "keys": "Super + CTRL+End",
+          "desc": "Move Column to Last"
+        }
+      ]
+    },
+    {
+      "title": "Move - Window",
+      "binds": [
+        {
+          "keys": "Super + CTRL+UP",
+          "desc": "Move Window Up"
+        },
+        {
+          "keys": "Super + CTRL+K",
+          "desc": "Move Window Up (K)"
+        },
+        {
+          "keys": "Super + CTRL+Down",
+          "desc": "Move Window Down"
+        },
+        {
+          "keys": "Super + CTRL+J",
+          "desc": "Move Window Down (J)"
+        }
+      ]
+    },
+    {
+      "title": "Move - Column to Monitor",
+      "binds": [
+        {
+          "keys": "Super + Shift + CTRL+Left",
+          "desc": "Move Column to Monitor Left"
+        },
+        {
+          "keys": "Super + Shift + CTRL+Right",
+          "desc": "Move Column to Monitor Right"
+        },
+        {
+          "keys": "Super + Shift + CTRL+UP",
+          "desc": "Move Column to Monitor Up"
+        },
+        {
+          "keys": "Super + Shift + CTRL+Down",
+          "desc": "Move Column to Monitor Down"
+        }
+      ]
+    },
+    {
+      "title": "Workspace - Focus",
+      "binds": [
+        {
+          "keys": "Super + 1",
+          "desc": "Focus Workspace 1"
+        },
+        {
+          "keys": "Super + 2",
+          "desc": "Focus Workspace 2"
+        },
+        {
+          "keys": "Super + 3",
+          "desc": "Focus Workspace 3"
+        },
+        {
+          "keys": "Super + 4",
+          "desc": "Focus Workspace 4"
+        },
+        {
+          "keys": "Super + 5",
+          "desc": "Focus Workspace 5"
+        },
+        {
+          "keys": "Super + 6",
+          "desc": "Focus Workspace 6"
+        },
+        {
+          "keys": "Super + 7",
+          "desc": "Focus Workspace 7"
+        },
+        {
+          "keys": "Super + 8",
+          "desc": "Focus Workspace 8"
+        },
+        {
+          "keys": "Super + 9",
+          "desc": "Focus Workspace 9"
+        }
+      ]
+    },
+    {
+      "title": "Workspace - Move Column",
+      "binds": [
+        {
+          "keys": "Super + CTRL+1",
+          "desc": "Move Column to Workspace 1"
+        },
+        {
+          "keys": "Super + CTRL+2",
+          "desc": "Move Column to Workspace 2"
+        },
+        {
+          "keys": "Super + CTRL+3",
+          "desc": "Move Column to Workspace 3"
+        },
+        {
+          "keys": "Super + CTRL+4",
+          "desc": "Move Column to Workspace 4"
+        },
+        {
+          "keys": "Super + CTRL+5",
+          "desc": "Move Column to Workspace 5"
+        },
+        {
+          "keys": "Super + CTRL+6",
+          "desc": "Move Column to Workspace 6"
+        },
+        {
+          "keys": "Super + CTRL+7",
+          "desc": "Move Column to Workspace 7"
+        },
+        {
+          "keys": "Super + CTRL+8",
+          "desc": "Move Column to Workspace 8"
+        },
+        {
+          "keys": "Super + CTRL+9",
+          "desc": "Move Column to Workspace 9"
+        }
+      ]
+    },
+    {
+      "title": "Mouse Wheel",
+      "binds": [
+        {
+          "keys": "Super + WheelScrollDown",
+          "desc": "Wheel: Focus Workspace Down"
+        },
+        {
+          "keys": "Super + WheelScrollUp",
+          "desc": "Wheel: Focus Workspace Up"
+        },
+        {
+          "keys": "Super + CTRL+WheelScrollDown",
+          "desc": "Wheel: Move Column to Workspace Down"
+        },
+        {
+          "keys": "Super + CTRL+WheelScrollUp",
+          "desc": "Wheel: Move Column to Workspace Up"
+        },
+        {
+          "keys": "Super + WheelScrollRight",
+          "desc": "Wheel: Focus Column Right"
+        },
+        {
+          "keys": "Super + WheelScrollLeft",
+          "desc": "Wheel: Focus Column Left"
+        },
+        {
+          "keys": "Super + CTRL+WheelScrollRight",
+          "desc": "Wheel: Move Column Right"
+        },
+        {
+          "keys": "Super + CTRL+WheelScrollLeft",
+          "desc": "Wheel: Move Column Left"
+        },
+        {
+          "keys": "Super + Shift + WheelScrollDown",
+          "desc": "Wheel: Focus Column Right (Shift)"
+        },
+        {
+          "keys": "Super + Shift + WheelScrollUp",
+          "desc": "Wheel: Focus Column Left (Shift)"
+        },
+        {
+          "keys": "Super + CTRL+Shift + WheelScrollDown",
+          "desc": "Wheel: Move Column Right (Shift+Ctrl)"
+        },
+        {
+          "keys": "Super + CTRL+Shift + WheelScrollUp",
+          "desc": "Wheel: Move Column Left (Shift+Ctrl)"
+        }
+      ]
+    },
+    {
+      "title": "Layout",
+      "binds": [
+        {
+          "keys": "Super + CTRL+F",
+          "desc": "Expand Column to Available Width"
+        },
+        {
+          "keys": "Super + C",
+          "desc": "Center Column"
+        },
+        {
+          "keys": "Super + CTRL+C",
+          "desc": "Center Visible Columns"
+        },
+        {
+          "keys": "Super + Minus",
+          "desc": "Decrease Column Width"
+        },
+        {
+          "keys": "Super + Equal",
+          "desc": "Increase Column Width"
+        },
+        {
+          "keys": "Super + Shift + Minus",
+          "desc": "Decrease Window Height"
+        },
+        {
+          "keys": "Super + Shift + Equal",
+          "desc": "Increase Window Height"
+        }
+      ]
+    }
+  ],
+  "niriConfigPath": "~/.config/niri/config.kdl",
+  "hyprlandConfigPath": "~/.config/hypr/hyprland.conf",
+  "modKeyVariable": "$mod",
+  "windowHeight": 850,
+  "windowWidth": 1400
+}
