@@ -18,7 +18,8 @@ output "DP-1" {
 }
 
 output "HDMI-A-1" {
-    mode "1920x1080@60.001"   // Common HDMI resolution
-    scale 1                   // No scaling
-    position x=2880 y=0       // Position to the right of laptop
+    mode "2560x1440@239.970"  // 27" 1440p @ 240Hz - LG ULTRAGEAR
+    scale 1.0                 // No scaling needed for 27" 1440p
+    position x=2880 y=0     // Position to the right of laptop
+    // variable-refresh-rate   // Enable VRR/FreeSync if desired
 }
