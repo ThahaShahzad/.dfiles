@@ -2,11 +2,17 @@
 
 ## Current setup (iGPU-only Niri)
 
-Three layers lock Niri to AMD iGPU:
+Five layers lock Niri to AMD iGPU:
 
-1. **`~/.local/bin/start-niri`** — runtime env lockdown
-2. **`~/.config/niri/cfg/display.kdl`** — HDMI-A-1 output commented out
-3. **`~/.config/environment.d/nvidia-prime.conf`** — `NVIDIA_PRIME=0` session-wide
+1. **`/etc/udev/rules.d/00-remove-nvidia.rules`** — removes any NVIDIA PCI device (vendor `0x10de`) from the bus the instant it appears:
+   ```
+   ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{remove}="1"
+   ```
+   This is why the dGPU doesn't show in `lspci` at all — it's not idle/suspended, it's *gone from the bus* (maximum battery savings).
+2. **`/etc/modprobe.d/blacklist.conf`** — blacklists `nvidia`, `nvidia_drm`, `nvidia_modeset`, `nvidia_uvm`, `nouveau` kernel modules.
+3. **`~/.local/bin/start-niri`** — runtime env lockdown
+4. **`~/.config/niri/cfg/display.kdl`** — HDMI-A-1 output commented out
+5. **`~/.config/environment.d/nvidia-prime.conf`** — `NVIDIA_PRIME=0` session-wide
 
 Fish alias: `n` in `~/.config/fish/functions/n.fish` → wraps `start-niri`.
 
@@ -22,7 +28,14 @@ Bash script, exports before `exec niri`:
 - `LIBVA_DRIVER_NAME=radeonsi`, `AMD_VULKAN_ICD=RADV` — VAAPI/Vulkan → AMD
 - Unsets `__NV_PRIME_RENDER_OFFLOAD`, `__VK_LAYER_NV_optimus`
 
-GPU mode hardware: `supergfxctl -g` → currently **Hybrid** (dGPU still powered, just unused by Niri apps).
+GPU mode hardware: `supergfxctl -g` → **Hybrid**, but the dGPU is still fully off the bus thanks to the udev rule (layer 1) — Hybrid only means supergfxctl would *allow* the dGPU once the rule is gone.
+
+Verified 2026-07-29 (iGPU-only, dGPU fully off):
+
+- No `0x10de` device anywhere under `/sys/bus/pci/devices/` (dGPU not enumerated at all)
+- No `nvidia`/`nouveau` kernel modules loaded — only `amdgpu`
+- `/dev/dri` has only AMD `card1` + `renderD128`; running Niri process holds fds on `/dev/dri/card1` only
+- ~11 W battery discharge, consistent with dGPU fully off
 
 ---
 
@@ -32,10 +45,19 @@ Yes — second TTY can run Niri with dGPU. dGPU drives external outputs (HDMI-A-
 
 ### Prereq
 
-`supergfxctl -g` must be `Hybrid` or `Dedicated`, not `Integrated`. Switch with:
-```bash
-supergfxctl -m Hybrid   # needs reboot
-```
+1. Disable the udev kill-rule, otherwise the dGPU is kicked off the bus the instant it enumerates:
+   ```bash
+   sudo mv /etc/udev/rules.d/00-remove-nvidia.rules /etc/udev/rules.d/00-remove-nvidia.rules.disabled
+   sudo udevadm control --reload
+   ```
+2. Remove the `nvidia*` module blacklists from `/etc/modprobe.d/blacklist.conf` (keep `nouveau` blacklisted).
+3. `supergfxctl -g` must be `Hybrid` or `Dedicated`, not `Integrated`. Switch with:
+   ```bash
+   supergfxctl -m Hybrid   # needs reboot
+   ```
+4. Reboot (or trigger a PCI rescan: `echo 1 | sudo tee /sys/bus/pci/rescan`). The dGPU should now show in `lspci`.
+
+Reverse these steps to go back to iGPU-only.
 
 ### Steps
 
