@@ -11,14 +11,18 @@ output "eDP-1" {
 
 // Uncomment and configure when external display is connected
 // Run `niri msg outputs` to get the correct connector name
+// NOTE: DP-1 is on the AMD iGPU and works in Niri.
+// HDMI-A-1 is wired to the NVIDIA dGPU and is only available in KDE.
 output "DP-1" {
     mode "2560x1440@359.979"  // External display resolution
     scale 1                   // No scaling for external monitor
     position x=2880 y=0       // Position to the right of laptop
 }
 
-output "HDMI-A-1" {
-    mode "1920x1080@60.001"   // Common HDMI resolution
-    scale 1                   // No scaling
-    position x=2880 y=0       // Position to the right of laptop
-}
+// Disabled: HDMI-A-1 is on the NVIDIA dGPU. Niri is locked to iGPU.
+// Use KDE Plasma for HDMI/TV output.
+// output "HDMI-A-1" {
+//     mode "3840x2160@30.000"
+//     scale 1
+//     position x=2880 y=0
+// }

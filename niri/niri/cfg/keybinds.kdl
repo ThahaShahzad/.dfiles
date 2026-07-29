@@ -10,13 +10,16 @@ binds {
     // ─── Applications ───
     Mod+Return                          hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
     Mod+SPACE                          hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
-    Mod+B                               hotkey-overlay-title="Open Browser: firefox" { spawn "zen-browser"; }
+    Mod+B                               hotkey-overlay-title="Open Browser: firefox" { spawn "librewolf"; }
     Mod+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "qs -c noctalia-shell ipc call lockScreen lock"; }
     Mod+Shift+Q                        hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"; }
-    Mod+Shift+0                        hotkey-overlay-title="Settings: noctalia settings" { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
+    Mod+Shift+O                        hotkey-overlay-title="Settings: noctalia settings" { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
     // Brightness controls
     XF86MonBrightnessUp { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "brightness" "increase"; }
     XF86MonBrightnessDown { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "brightness" "decrease"; }
+
+    // Keyboard backlight control (cycles: off -> low -> med -> high)
+    XF86KbdLightOnOff { spawn "asusctl" "leds" "next"; }
 
     // Utility shortcuts
     Mod+V { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "clipboard"; }
@@ -122,6 +125,10 @@ binds {
     CTRL+Shift+1                        { screenshot; }
     CTRL+Shift+2                        { screenshot-screen; }
     CTRL+Shift+3                        { screenshot-window; }
+
+    // ─── noctalia-shell Screenshot Plugin ───
+    Mod+S                               hotkey-overlay-title="Screenshot: Region" { spawn-sh "qs -c noctalia-shell ipc call plugin:screenshot takeScreenshot region"; }
+    Mod+Shift+S                         hotkey-overlay-title="Screenshot: Full Screen" { spawn-sh "qs -c noctalia-shell ipc call plugin:screenshot takeScreenshot window"; }
 
     // ─── Emergency Escape Key ───
     // Use this when a fullscreen app blocks your keybinds.
